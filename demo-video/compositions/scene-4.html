@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en" data-composition-id="scene-4" data-composition-duration="5.5">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Scene 4 — AI City Copilot, Ctrl+K & WebSocket Stream</title>
+  </head>
+  <body>
+    <template>
+      <div id="root" data-composition-id="scene-4" data-duration="5.5" data-fps="30">
+        <style>
+          #root {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: #fafafa;
+            padding: 68px 92px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+          }
+          .s4-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+          }
+          .s4-kicker {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            letter-spacing: 0.18em;
+            color: #22d3ee;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+          }
+          .s4-title {
+            font-size: 56px;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            margin: 0;
+          }
+          .s4-grid {
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 28px;
+            height: 670px;
+          }
+          .s4-card {
+            background: rgba(15, 16, 20, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+          }
+          .s4-cmd-palette {
+            background: #09090b;
+            border: 1px solid rgba(52, 211, 153, 0.35);
+            border-radius: 16px;
+            overflow: hidden;
+          }
+          .s4-cmd-input {
+            padding: 16px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 15px;
+            color: #fafafa;
+          }
+          .s4-kbd {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 6px;
+            padding: 4px 10px;
+            font-size: 12px;
+            color: #a1a1aa;
+          }
+          .s4-cmd-item {
+            padding: 12px 20px;
+            font-size: 14px;
+            color: #a1a1aa;
+            display: flex;
+            justify-content: space-between;
+          }
+          .s4-cmd-item.active {
+            background: rgba(16, 185, 129, 0.14);
+            color: #6ee7b7;
+            font-weight: 600;
+          }
+          .s4-copilot-box {
+            flex: 1;
+            background: rgba(9, 9, 11, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+          }
+          .s4-msg-user {
+            align-self: flex-end;
+            background: rgba(34, 211, 238, 0.14);
+            border: 1px solid rgba(34, 211, 238, 0.3);
+            padding: 10px 16px;
+            border-radius: 14px 14px 2px 14px;
+            font-size: 14px;
+            color: #e0f2fe;
+          }
+          .s4-msg-ai {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(52, 211, 153, 0.28);
+            padding: 16px 18px;
+            border-radius: 14px 14px 14px 2px;
+            font-size: 15px;
+            line-height: 1.55;
+            color: #ecfdf5;
+          }
+          .s4-ws-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+          }
+          .s4-ws-row {
+            background: rgba(9, 9, 11, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 14px;
+            padding: 14px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+          }
+          .s4-ws-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(52, 211, 153, 0.14);
+            color: #6ee7b7;
+          }
+          .s4-export-bar {
+            margin-top: auto;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(6, 182, 212, 0.12));
+            border: 1px solid rgba(52, 211, 153, 0.35);
+            border-radius: 14px;
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+          }
+        </style>
+
+        <div class="s4-head">
+          <div>
+            <div class="s4-kicker">Full-Stack Intelligence Plane</div>
+            <h2 class="s4-title">AI City Copilot, Ctrl+K &amp; Live WebSockets</h2>
+          </div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#34d399;">WS /api/v1/sustainability/ws/live</div>
+        </div>
+
+        <div class="s4-grid">
+          <div class="s4-card s4-left">
+            <div class="s4-cmd-palette">
+              <div class="s4-cmd-input">
+                <span>&gt; <span class="s4-typed"></span></span>
+                <span class="s4-kbd">Ctrl + K</span>
+              </div>
+              <div class="s4-cmd-item active">
+                <span>✦ AI Copilot: Analyze Critical AQI &amp; Waste Zones</span>
+                <span>ENTER</span>
+              </div>
+              <div class="s4-cmd-item">
+                <span>◎ Switch Global Region: Tokyo / London / Bengaluru</span>
+                <span>MAP</span>
+              </div>
+              <div class="s4-cmd-item">
+                <span>↓ Export ESG Sustainability Audit CSV</span>
+                <span>CSV</span>
+              </div>
+            </div>
+
+            <div class="s4-copilot-box">
+              <div class="s4-msg-user">Which city zones need immediate sustainability dispatch?</div>
+              <div class="s4-msg-ai">
+                <strong style="color:#34d399;">CivicEye Copilot (Grounded PostgreSQL + Open-Meteo):</strong><br/>
+                • <b>Zone 4 Waste Hub:</b> 3 IoT bins &gt; 88% capacity — AI route queued.<br/>
+                • <b>Central Corridor:</b> PM2.5 spike detected (AQI 112) — Green-Wave traffic reroute active (-24 kg CO₂/hr).
+              </div>
+            </div>
+          </div>
+
+          <div class="s4-card s4-right">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong style="font-size:18px;">Real-Time IoT &amp; Complaint Stream</strong>
+              <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#34d399;">● CONNECTED</span>
+            </div>
+            <div class="s4-ws-list">
+              <div class="s4-ws-row">
+                <div>
+                  <div style="font-weight:600;font-size:15px;">WS_TRIAGE // Waste Overflow</div>
+                  <div style="font-size:12px;color:#a1a1aa;">Indiranagar Sector 2 · Gemini Vision 98%</div>
+                </div>
+                <span class="s4-ws-tag">DISPATCHED</span>
+              </div>
+              <div class="s4-ws-row">
+                <div>
+                  <div style="font-weight:600;font-size:15px;">OPEN_METEO // AQI Telemetry Sync</div>
+                  <div style="font-size:12px;color:#a1a1aa;">Bengaluru 41 · Tokyo 28 · London 34</div>
+                </div>
+                <span class="s4-ws-tag" style="color:#22d3ee;background:rgba(34,211,238,0.14);">LIVE SYNC</span>
+              </div>
+              <div class="s4-ws-row">
+                <div>
+                  <div style="font-weight:600;font-size:15px;">WATER_IOT // Pressure Anomaly</div>
+                  <div style="font-size:12px;color:#a1a1aa;">Valve #19 · 1,850 L/day saved on isolate</div>
+                </div>
+                <span class="s4-ws-tag">RESOLVED</span>
+              </div>
+              <div class="s4-ws-row">
+                <div>
+                  <div style="font-weight:600;font-size:15px;">AUTH_OAUTH // Google + Supabase</div>
+                  <div style="font-size:12px;color:#a1a1aa;">Zero-friction citizen &amp; admin RBAC</div>
+                </div>
+                <span class="s4-ws-tag">VERIFIED</span>
+              </div>
+            </div>
+            <div class="s4-export-bar">
+              <span><strong>ESG Compliance Report</strong> · Ready for Municipal Audit</span>
+              <span style="font-family:'JetBrains Mono',monospace;color:#34d399;font-weight:700;">EXPORTED ✓</span>
+            </div>
+          </div>
+        </div>
+
+        <script>
+          (function () {
+            var root = document.getElementById("root");
+            var typedEl = root.querySelector(".s4-typed");
+            var fullText = "Analyze Critical AQI & Waste Zones";
+            var state = { chars: 0, drift: 0 };
+
+            var tl = gsap.timeline({ paused: true });
+            tl.from(root, { opacity: 0, duration: 0.35, ease: "power2.out" }, 0);
+            tl.from(root.querySelector(".s4-left"), { x: -40, opacity: 0, duration: 0.65, ease: "power3.out" }, 0.15);
+            tl.from(root.querySelector(".s4-right"), { x: 40, opacity: 0, duration: 0.65, ease: "power3.out" }, 0.25);
+
+            tl.to(state, {
+              chars: fullText.length,
+              duration: 1.4,
+              ease: "none",
+              onUpdate: function () {
+                typedEl.textContent = fullText.slice(0, Math.round(state.chars));
+              }
+            }, 0.55);
+
+            tl.from(root.querySelector(".s4-msg-user"), { y: 16, opacity: 0, duration: 0.45, ease: "power2.out" }, 1.9);
+            tl.from(root.querySelector(".s4-msg-ai"), { y: 18, opacity: 0, duration: 0.55, ease: "power2.out" }, 2.35);
+            tl.from(root.querySelectorAll(".s4-ws-row"), { x: 24, opacity: 0, stagger: 0.28, duration: 0.5, ease: "power2.out" }, 1.2);
+            tl.from(root.querySelector(".s4-export-bar"), { y: 16, opacity: 0, duration: 0.5, ease: "back.out(1.4)" }, 3.3);
+            tl.to(root.querySelector(".s4-grid"), { scale: 1.02, duration: 4.5, ease: "none" }, 0.6);
+            tl.to(root, { opacity: 0, duration: 0.35, ease: "power2.in" }, 5.15);
+
+            tl.seek(0);
+            window.__timelines = window.__timelines || {};
+            window.__timelines["scene-4"] = tl;
+          })();
+        </script>
+      </div>
+    </template>
+  </body>
+</html>

@@ -1,0 +1,17 @@
+export const GLOBAL_REGIONS = [
+  { id: 'live-gps', country: 'Auto-Detect', city: 'My Live GPS', region: 'Local Device', lat: null, lon: null, flag: '📍' },
+  { id: 'in-belagavi', country: 'India', city: 'Belagavi', region: 'South Asia', lat: 15.8497, lon: 74.4977, flag: '🇮🇳' },
+  { id: 'in-mumbai', country: 'India', city: 'Mumbai', region: 'South Asia', lat: 19.076, lon: 72.8777, flag: '🇮🇳' },
+  { id: 'in-bengaluru', country: 'India', city: 'Bengaluru', region: 'South Asia', lat: 12.9716, lon: 77.5946, flag: '🇮🇳' },
+  { id: 'in-delhi', country: 'India', city: 'New Delhi', region: 'South Asia', lat: 28.6139, lon: 77.209, flag: '🇮🇳' },
+  { id: 'sg-singapore', country: 'Singapore', city: 'Singapore', region: 'Southeast Asia', lat: 1.3521, lon: 103.8198, flag: '🇸🇬' },
+  { id: 'jp-tokyo', country: 'Japan', city: 'Tokyo', region: 'East Asia', lat: 35.6762, lon: 139.6503, flag: '🇯🇵' },
+  { id: 'ae-dubai', country: 'UAE', city: 'Dubai', region: 'Middle East', lat: 25.2048, lon: 55.2708, flag: '🇦🇪' },
+  { id: 'gb-london', country: 'United Kingdom', city: 'London', region: 'Europe', lat: 51.5072, lon: -0.1276, flag: '🇬🇧' },
+  { id: 'de-berlin', country: 'Germany', city: 'Berlin', region: 'Europe', lat: 52.52, lon: 13.405, flag: '🇩🇪' },
+  { id: 'us-nyc', country: 'United States', city: 'New York', region: 'North America', lat: 40.7128, lon: -74.006, flag: '🇺🇸' },
+  { id: 'us-sf', country: 'United States', city: 'San Francisco', region: 'North America', lat: 37.7749, lon: -122.4194, flag: '🇺🇸' },
+  { id: 'br-sao', country: 'Brazil', city: 'São Paulo', region: 'South America', lat: -23.5505, lon: -46.6333, flag: '🇧🇷' },
+  { id: 'ke-nairobi', country: 'Kenya', city: 'Nairobi', region: 'Africa', lat: -1.2921, lon: 36.8219, flag: '🇰🇪' },
+  { id: 'au-sydney', country: 'Australia', city: 'Sydney', region: 'Oceania', lat: -33.8688, lon: 151.2093, flag: '🇦🇺' },
+]

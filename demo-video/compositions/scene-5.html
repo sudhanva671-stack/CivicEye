@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en" data-composition-id="scene-5" data-composition-duration="5.7">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Scene 5 — Global Network, Impact Chart & CivicEye 2026 Finale</title>
+  </head>
+  <body>
+    <template>
+      <div id="root" data-composition-id="scene-5" data-duration="5.7" data-fps="30">
+        <style>
+          #root {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: #fafafa;
+          }
+          .s5-impact {
+            position: absolute;
+            inset: 64px 92px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+          }
+          .s5-top-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 28px;
+            height: 540px;
+          }
+          .s5-panel {
+            background: rgba(15, 16, 20, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+          }
+          .s5-finale {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 120px;
+          }
+          .s5-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 20px;
+            border-radius: 999px;
+            background: rgba(16, 185, 129, 0.14);
+            border: 1px solid rgba(52, 211, 153, 0.4);
+            color: #6ee7b7;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+          }
+          .s5-h1 {
+            font-size: 108px;
+            font-weight: 800;
+            letter-spacing: -0.045em;
+            margin: 0;
+            line-height: 1;
+          }
+          .s5-h1 span {
+            background: linear-gradient(135deg, #34d399, #22d3ee, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+          }
+          .s5-sub {
+            font-size: 26px;
+            color: #a1a1aa;
+            margin: 18px 0 34px 0;
+          }
+          .s5-stack {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            max-width: 1120px;
+          }
+          .s5-pill {
+            padding: 12px 22px;
+            border-radius: 14px;
+            background: rgba(15, 16, 20, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 14px;
+            color: #e4e4e7;
+          }
+        </style>
+
+        <div class="s5-impact">
+          <div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:0.18em;color:#34d399;text-transform:uppercase;margin-bottom:8px;">Global City Mesh &amp; ESG Impact</div>
+            <h2 style="font-size:52px;font-weight:800;letter-spacing:-0.03em;margin:0;">Measurable Urban Decarbonization</h2>
+          </div>
+
+          <div class="s5-top-grid">
+            <div class="s5-panel">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <strong style="font-size:18px;">Global Live Telemetry Mesh (14+ Cities)</strong>
+                <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#22d3ee;">OPEN-METEO GLOBAL</span>
+              </div>
+              <svg width="100%" height="420" viewBox="0 0 840 420" fill="none">
+                <rect width="840" height="420" rx="16" fill="#09090b"/>
+                <!-- Subtle grid -->
+                <path d="M0 105 H840 M0 210 H840 M0 315 H840 M210 0 V420 M420 0 V420 M630 0 V420" stroke="rgba(255,255,255,0.04)"/>
+                <!-- Stylized continent silhouettes -->
+                <path d="M120 140 Q180 110 230 150 Q210 210 160 220 Q120 190 120 140 Z" fill="rgba(52,211,153,0.1)" stroke="rgba(52,211,153,0.25)"/>
+                <path d="M360 110 Q460 85 520 130 Q510 210 430 240 Q370 190 360 110 Z" fill="rgba(52,211,153,0.1)" stroke="rgba(52,211,153,0.25)"/>
+                <path d="M550 135 Q670 115 730 170 Q700 265 605 260 Q545 210 550 135 Z" fill="rgba(34,211,238,0.1)" stroke="rgba(34,211,238,0.28)"/>
+                <!-- Global telemetry arcs -->
+                <path class="s5-arc" d="M180 165 Q300 70 420 140" stroke="#22d3ee" stroke-width="2.4" fill="none"/>
+                <path class="s5-arc" d="M420 140 Q520 75 615 205" stroke="#34d399" stroke-width="2.6" fill="none"/>
+                <path class="s5-arc" d="M615 205 Q670 140 710 165" stroke="#818cf8" stroke-width="2.4" fill="none"/>
+                <!-- City nodes -->
+                <circle cx="180" cy="165" r="7" fill="#22d3ee"/>
+                <text x="180" y="192" text-anchor="middle" fill="#a1a1aa" font-family="monospace" font-size="12">New York</text>
+                <circle cx="420" cy="140" r="7" fill="#34d399"/>
+                <text x="420" y="168" text-anchor="middle" fill="#a1a1aa" font-family="monospace" font-size="12">London</text>
+                <circle cx="615" cy="205" r="9" fill="#34d399"/>
+                <text x="615" y="234" text-anchor="middle" fill="#6ee7b7" font-family="monospace" font-size="12" font-weight="bold">Bengaluru</text>
+                <circle cx="710" cy="165" r="7" fill="#818cf8"/>
+                <text x="710" y="192" text-anchor="middle" fill="#a1a1aa" font-family="monospace" font-size="12">Tokyo</text>
+              </svg>
+            </div>
+
+            <div class="s5-panel">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <strong style="font-size:18px;">City Eco-Score &amp; Resolution Velocity</strong>
+                <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#34d399;">+42% FASTER</span>
+              </div>
+              <svg width="100%" height="360" viewBox="0 0 560 360" fill="none">
+                <line x1="40" y1="310" x2="520" y2="310" stroke="rgba(255,255,255,0.14)"/>
+                <rect class="s5-bar" x="75" y="210" width="64" height="100" rx="8" fill="#10b981" opacity="0.55"/>
+                <rect class="s5-bar" x="185" y="165" width="64" height="145" rx="8" fill="#10b981" opacity="0.72"/>
+                <rect class="s5-bar" x="295" y="115" width="64" height="195" rx="8" fill="#22d3ee" opacity="0.85"/>
+                <rect class="s5-bar" x="405" y="65" width="64" height="245" rx="8" fill="#34d399"/>
+                <text x="107" y="336" text-anchor="middle" fill="#a1a1aa" font-family="monospace" font-size="13">Q1</text>
+                <text x="217" y="336" text-anchor="middle" fill="#a1a1aa" font-family="monospace" font-size="13">Q2</text>
+                <text x="327" y="336" text-anchor="middle" fill="#a1a1aa" font-family="monospace" font-size="13">Q3</text>
+                <text x="437" y="336" text-anchor="middle" fill="#6ee7b7" font-family="monospace" font-size="13" font-weight="bold">Q4</text>
+                <text x="437" y="50" text-anchor="middle" fill="#34d399" font-family="monospace" font-size="15" font-weight="bold">94.8%</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="s5-finale">
+          <div class="s5-badge">Ready for Smart City Deployment</div>
+          <h1 class="s5-h1">Civic<span>Eye</span> 2026</h1>
+          <p class="s5-sub">Smarter. Cleaner. Sustainable Cities Worldwide.</p>
+          <div class="s5-stack">
+            <span class="s5-pill">FastAPI + WebSockets</span>
+            <span class="s5-pill">Supabase PostgreSQL + Google OAuth</span>
+            <span class="s5-pill">React 19 + Three.js</span>
+            <span class="s5-pill">Gemini Vision AI Triage</span>
+            <span class="s5-pill">Google Maps + Open-Meteo</span>
+          </div>
+        </div>
+
+        <script>
+          (function () {
+            var root = document.getElementById("root");
+            var impact = root.querySelector(".s5-impact");
+            var finale = root.querySelector(".s5-finale");
+            var arcs = root.querySelectorAll(".s5-arc");
+            var bars = root.querySelectorAll(".s5-bar");
+
+            arcs.forEach(function (arc) {
+              var len = arc.getTotalLength();
+              arc.style.strokeDasharray = len;
+              arc.style.strokeDashoffset = len;
+            });
+
+            var tl = gsap.timeline({ paused: true });
+            tl.from(root, { opacity: 0, duration: 0.35, ease: "power2.out" }, 0);
+            tl.from(impact, { y: 24, opacity: 0, duration: 0.55, ease: "power3.out" }, 0.1);
+            tl.to(arcs, { strokeDashoffset: 0, stagger: 0.25, duration: 1.2, ease: "power2.out" }, 0.4);
+            tl.from(bars, { scaleY: 0, transformOrigin: "bottom center", stagger: 0.15, duration: 0.8, ease: "power3.out" }, 0.45);
+
+            // Transition to CivicEye 2026 Finale at 2.6s
+            tl.to(impact, { scale: 1.08, opacity: 0, duration: 0.55, ease: "power2.in" }, 2.45);
+            tl.from(finale, { scale: 0.88, opacity: 0, duration: 0.75, ease: "power3.out" }, 2.75);
+            tl.from(root.querySelectorAll(".s5-pill"), { y: 18, opacity: 0, stagger: 0.08, duration: 0.45, ease: "power2.out" }, 3.25);
+            tl.to(finale, { scale: 1.03, duration: 1.9, ease: "none" }, 3.6);
+
+            tl.seek(0);
+            window.__timelines = window.__timelines || {};
+            window.__timelines["scene-5"] = tl;
+          })();
+        </script>
+      </div>
+    </template>
+  </body>
+</html>

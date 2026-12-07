@@ -1,0 +1,6 @@
+{
+  "compositions/components/agent-cursor.html": "3a2717e792269d0fe39b40d57e631cd7c3280c1f06be1e47a3adbbc6993d8727",
+  "compositions/components/aurora-drift.html": "bf700650e032fc4f81ece1b88ab0bfb92f042f4ae40a4be02509b6e50be34c23",
+  "compositions/components/grain-overlay.html": "97a0da8f26feca9574abcf08b8186cef10ea4819b2aeabc30547ae16ed9ae80d",
+  "compositions/components/tracing-beam.html": "6700d9db125a62d6628e93fcd35bb0d9a4d68cf6cb7dd2f1d20a9f895ed98ff6"
+}

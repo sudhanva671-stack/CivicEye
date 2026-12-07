@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en" data-composition-id="scene-2" data-composition-duration="5.5">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Scene 2 — Live Telemetry & 5 Sustainability Pillars</title>
+  </head>
+  <body>
+    <template>
+      <div id="root" data-composition-id="scene-2" data-duration="5.5" data-fps="30">
+        <style>
+          #root {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: #fafafa;
+            padding: 72px 96px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+          }
+          .s2-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 48px;
+          }
+          .s2-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 16px;
+            border-radius: 999px;
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(52, 211, 153, 0.35);
+            color: #6ee7b7;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+          }
+          .s2-h2 {
+            font-size: 62px;
+            font-weight: 800;
+            letter-spacing: -0.035em;
+            line-height: 1.04;
+            margin: 0;
+          }
+          .s2-scope-card {
+            width: 620px;
+            background: rgba(15, 16, 20, 0.88);
+            border: 1px solid rgba(52, 211, 153, 0.24);
+            border-radius: 20px;
+            padding: 18px 22px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+          }
+          .s2-scope-head {
+            display: flex;
+            justify-content: space-between;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: #94a3b8;
+            margin-bottom: 10px;
+            letter-spacing: 0.1em;
+          }
+          .s2-kpis {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+          }
+          .s2-kpi {
+            background: rgba(15, 16, 20, 0.78);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 18px;
+            padding: 20px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+          }
+          .s2-kpi-val {
+            font-size: 40px;
+            font-weight: 800;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: -0.03em;
+            color: #34d399;
+          }
+          .s2-kpi-lbl {
+            font-size: 14px;
+            color: #a1a1aa;
+            font-weight: 500;
+          }
+          .s2-pillars-wrap {
+            position: relative;
+          }
+          .s2-beam-svg {
+            position: absolute;
+            top: -18px;
+            left: 0;
+            width: 100%;
+            height: 24px;
+            pointer-events: none;
+            overflow: visible;
+          }
+          .s2-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 20px;
+          }
+          .s2-card {
+            background: rgba(15, 16, 20, 0.88);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 22px;
+            padding: 26px 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 290px;
+            position: relative;
+            overflow: hidden;
+          }
+          .s2-card-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #34d399, #22d3ee);
+            opacity: 0.7;
+          }
+          .s2-num {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            font-weight: 700;
+            color: #34d399;
+            letter-spacing: 0.16em;
+            margin-bottom: 14px;
+          }
+          .s2-card h3 {
+            font-size: 25px;
+            font-weight: 700;
+            margin: 0 0 10px 0;
+            letter-spacing: -0.02em;
+          }
+          .s2-card p {
+            font-size: 15px;
+            line-height: 1.5;
+            color: #a1a1aa;
+            margin: 0;
+          }
+          .s2-chip {
+            margin-top: 18px;
+            display: inline-block;
+            align-self: flex-start;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: rgba(52, 211, 153, 0.12);
+            border: 1px solid rgba(52, 211, 153, 0.25);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: #6ee7b7;
+          }
+        </style>
+
+        <div class="s2-top">
+          <div>
+            <div class="s2-kicker">5 Core Sustainability Pillars</div>
+            <h2 class="s2-h2">One Unified Urban Command OS</h2>
+          </div>
+          <div class="s2-scope-card">
+            <div class="s2-scope-head">
+              <span>LIVE TELEMETRY // AQI &amp; CO₂ WAVEFORM</span>
+              <span style="color:#34d399;">STREAMING 30HZ</span>
+            </div>
+            <svg width="576" height="84" viewBox="0 0 576 84" fill="none">
+              <line x1="0" y1="21" x2="576" y2="21" stroke="rgba(255,255,255,0.06)" />
+              <line x1="0" y1="42" x2="576" y2="42" stroke="rgba(255,255,255,0.06)" />
+              <line x1="0" y1="63" x2="576" y2="63" stroke="rgba(255,255,255,0.06)" />
+              <path class="s2-wave-path" d="M 0 46 Q 48 16, 96 42 T 192 38 T 288 52 T 384 22 T 480 44 T 576 30" stroke="#34d399" stroke-width="2.6" stroke-linecap="round" fill="none" />
+              <path class="s2-wave-path-2" d="M 0 56 Q 56 68, 112 48 T 224 54 T 336 34 T 448 58 T 576 46" stroke="#22d3ee" stroke-width="1.8" stroke-dasharray="5 5" fill="none" opacity="0.7" />
+              <circle class="s2-wave-dot" cx="0" cy="46" r="5" fill="#34d399" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="s2-kpis">
+          <div class="s2-kpi">
+            <div class="s2-kpi-val"><span class="s2-k1">0</span>+</div>
+            <div class="s2-kpi-lbl">Global Cities Monitored</div>
+          </div>
+          <div class="s2-kpi">
+            <div class="s2-kpi-val"><span class="s2-k2">0</span> kg</div>
+            <div class="s2-kpi-lbl">Waste Diverted per Issue</div>
+          </div>
+          <div class="s2-kpi">
+            <div class="s2-kpi-val"><span class="s2-k3">0</span> L</div>
+            <div class="s2-kpi-lbl">Water Conserved Daily</div>
+          </div>
+          <div class="s2-kpi">
+            <div class="s2-kpi-val">-<span class="s2-k4">0</span>%</div>
+            <div class="s2-kpi-lbl">Corridor CO₂ Emissions</div>
+          </div>
+        </div>
+
+        <div class="s2-pillars-wrap">
+          <svg class="s2-beam-svg" viewBox="0 0 1728 16" fill="none">
+            <line x1="0" y1="8" x2="1728" y2="8" stroke="rgba(255,255,255,0.08)" stroke-width="2"/>
+            <line class="s2-beam-line" x1="0" y1="8" x2="1728" y2="8" stroke="#34d399" stroke-width="3" stroke-dasharray="220 1800" stroke-linecap="round"/>
+          </svg>
+          <div class="s2-grid">
+            <div class="s2-card">
+              <div class="s2-card-bar"></div>
+              <div>
+                <div class="s2-num">01 / WASTE</div>
+                <h3>Waste Management</h3>
+                <p>IoT bin fill telemetry routes overflowing bins into an AI pickup queue.</p>
+              </div>
+              <span class="s2-chip">42 kg/issue diverted</span>
+            </div>
+            <div class="s2-card">
+              <div class="s2-card-bar"></div>
+              <div>
+                <div class="s2-num">02 / WATER</div>
+                <h3>Water Conservation</h3>
+                <p>Pipeline pressure anomaly detection &amp; instant GPS leak reporting.</p>
+              </div>
+              <span class="s2-chip">1,850 L/day saved</span>
+            </div>
+            <div class="s2-card">
+              <div class="s2-card-bar"></div>
+              <div>
+                <div class="s2-num">03 / TRAFFIC</div>
+                <h3>Traffic Control</h3>
+                <p>Adaptive Green-Wave corridors &amp; bottleneck reroute advisories.</p>
+              </div>
+              <span class="s2-chip">-24 kg CO₂/hr</span>
+            </div>
+            <div class="s2-card">
+              <div class="s2-card-bar"></div>
+              <div>
+                <div class="s2-num">04 / AIR</div>
+                <h3>Pollution Reduction</h3>
+                <p>Real-time Open-Meteo satellite AQI, PM2.5 &amp; NO₂ for any global city.</p>
+              </div>
+              <span class="s2-chip">Live Global AQI</span>
+            </div>
+            <div class="s2-card">
+              <div class="s2-card-bar"></div>
+              <div>
+                <div class="s2-num">05 / LIVING</div>
+                <h3>Sustainable Living</h3>
+                <p>Citizens earn Eco-Points &amp; climb the neighborhood green leaderboard.</p>
+              </div>
+              <span class="s2-chip">Eco-Score Badges</span>
+            </div>
+          </div>
+        </div>
+
+        <script>
+          (function () {
+            var root = document.getElementById("root");
+            var wavePath = root.querySelector(".s2-wave-path");
+            var waveDot = root.querySelector(".s2-wave-dot");
+            var beamLine = root.querySelector(".s2-beam-line");
+            var k1 = root.querySelector(".s2-k1");
+            var k2 = root.querySelector(".s2-k2");
+            var k3 = root.querySelector(".s2-k3");
+            var k4 = root.querySelector(".s2-k4");
+
+            var waveLen = wavePath.getTotalLength();
+            wavePath.style.strokeDasharray = waveLen;
+            wavePath.style.strokeDashoffset = waveLen;
+
+            var state = { t: 0, v1: 0, v2: 0, v3: 0, v4: 0, beamOffset: 220 };
+            var tl = gsap.timeline({ paused: true });
+
+            tl.from(root, { opacity: 0, duration: 0.35, ease: "power2.out" }, 0);
+            tl.from(root.querySelector(".s2-top"), { y: 28, opacity: 0, duration: 0.6, ease: "power3.out" }, 0.15);
+            tl.from(root.querySelectorAll(".s2-kpi"), { y: 24, opacity: 0, stagger: 0.08, duration: 0.55, ease: "power3.out" }, 0.35);
+            tl.from(root.querySelectorAll(".s2-card"), { y: 40, opacity: 0, scale: 0.96, stagger: 0.1, duration: 0.65, ease: "power3.out" }, 0.75);
+
+            // Continuous waveform, count-ups, and tracing beam
+            tl.to(state, {
+              t: 1,
+              v1: 14,
+              v2: 42,
+              v3: 1850,
+              v4: 28,
+              beamOffset: -1800,
+              duration: 5.0,
+              ease: "none",
+              onUpdate: function () {
+                var drawP = Math.min(1, state.t * 1.45);
+                wavePath.style.strokeDashoffset = waveLen * (1 - drawP);
+                var pt = wavePath.getPointAtLength(waveLen * drawP);
+                waveDot.setAttribute("cx", pt.x);
+                waveDot.setAttribute("cy", pt.y);
+                beamLine.style.strokeDashoffset = state.beamOffset;
+                k1.textContent = Math.round(state.v1);
+                k2.textContent = Math.round(state.v2);
+                k3.textContent = Math.round(state.v3).toLocaleString("en-US");
+                k4.textContent = Math.round(state.v4);
+              }
+            }, 0.2);
+
+            tl.to(root, { opacity: 0, duration: 0.35, ease: "power2.in" }, 5.15);
+
+            tl.seek(0);
+            window.__timelines = window.__timelines || {};
+            window.__timelines["scene-2"] = tl;
+          })();
+        </script>
+      </div>
+    </template>
+  </body>
+</html>

@@ -32,6 +32,13 @@ SUSTAINABILITY_PILLARS = [
     "Sustainable Living",
 ]
 
+ALL_TRIAGE_CATEGORIES = [
+    *SUSTAINABILITY_PILLARS,
+    "Roads and Infrastructure",
+    "Electricity",
+    "Public Health",
+]
+
 # Live IoT webhook overrides (keyed by sensor_id, e.g. BIN-105, WTR-Z2, TRF-01)
 LIVE_IOT_OVERRIDES: dict[str, dict[str, Any]] = {}
 WS_CLIENTS: set[WebSocket] = set()
@@ -392,6 +399,33 @@ def get_my_eco_score(
 def _heuristic_triage(notes: str, filename: str) -> dict[str, str]:
     text = f"{notes} {filename}".lower()
 
+    if any(k in text for k in ("ele", "electric", "transformer", "power", "wire", "pole", "spark", "outage", "voltage", "grid", "short")):
+        return {
+            "category": "Electricity",
+            "severity": "Critical",
+            "suggested_title": "Electrical Grid / Transformer Hazard",
+            "suggested_description": "Active electrical infrastructure fault or transformer fire/sparking hazard detected. Immediate utility isolation and emergency crew dispatch required.",
+            "impact_estimate": "High grid outage & public safety risk",
+            "source": "CivicEye Smart Heuristic Engine",
+        }
+    if any(k in text for k in ("pothole", "asphalt", "pavement", "bridge", "footpath", "sidewalk", "sinkhole")):
+        return {
+            "category": "Roads and Infrastructure",
+            "severity": "High",
+            "suggested_title": "Road Surface & Infrastructure Damage",
+            "suggested_description": "Structural road surface damage detected that poses vehicle and pedestrian safety hazards. Priority civil engineering repair recommended.",
+            "impact_estimate": "Reduces corridor safety & smooth traffic flow",
+            "source": "CivicEye Smart Heuristic Engine",
+        }
+    if any(k in text for k in ("health", "mosquito", "hospital", "clinic", "sanitation", "stagnant", "contamination")):
+        return {
+            "category": "Public Health",
+            "severity": "High",
+            "suggested_title": "Public Health & Sanitation Hazard",
+            "suggested_description": "Localized sanitation or public health risk reported requiring municipal health inspection and vector-control mitigation.",
+            "impact_estimate": "Protects neighborhood public health",
+            "source": "CivicEye Smart Heuristic Engine",
+        }
     if any(k in text for k in ("water", "leak", "pipe", "flood", "drain", "sewage", "tap")):
         return {
             "category": "Water Conservation",
@@ -460,7 +494,7 @@ async def ai_auto_triage(
                 "text": (
                     "You are CivicEye AI, a Smart Cities & Sustainability triage assistant. "
                     "Classify the civic issue into exactly ONE of these categories: "
-                    f"{', '.join(SUSTAINABILITY_PILLARS)}. "
+                    f"{', '.join(ALL_TRIAGE_CATEGORIES)}. "
                     "Return strict JSON with keys: category, severity (Low|Medium|High|Critical), "
                     "suggested_title (max 80 chars), suggested_description (2 sentences), impact_estimate. "
                     f"Citizen notes: {notes or 'None'}"
@@ -490,7 +524,7 @@ async def ai_auto_triage(
                 payload = resp.json()
                 raw_text = payload["candidates"][0]["content"]["parts"][0]["text"]
                 parsed = json.loads(raw_text)
-                if parsed.get("category") in SUSTAINABILITY_PILLARS:
+                if parsed.get("category") in ALL_TRIAGE_CATEGORIES:
                     parsed["source"] = "Gemini Vision AI"
                     return parsed
         except Exception:

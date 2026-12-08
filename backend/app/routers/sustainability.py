@@ -473,6 +473,13 @@ def _heuristic_triage(notes: str, filename: str) -> dict[str, str]:
     }
 
 
+def _gemini_endpoint(api_key: str) -> str:
+    """Route AQ. Vertex AI Express keys to aiplatform and AIza keys to AI Studio."""
+    if api_key.startswith("AQ."):
+        return f"https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash:generateContent?key={api_key}"
+    return f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
+
+
 @router.post("/ai-triage")
 async def ai_auto_triage(
     notes: str = Form(default=""),
@@ -514,9 +521,9 @@ async def ai_auto_triage(
         try:
             async with httpx.AsyncClient(timeout=15.0) as client:
                 resp = await client.post(
-                    f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={gemini_key}",
+                    _gemini_endpoint(gemini_key),
                     json={
-                        "contents": [{"parts": parts}],
+                        "contents": [{"role": "user", "parts": parts}],
                         "generationConfig": {"responseMimeType": "application/json"},
                     },
                 )
@@ -569,10 +576,11 @@ async def city_copilot(
         try:
             async with httpx.AsyncClient(timeout=12.0) as client:
                 resp = await client.post(
-                    f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={gemini_key}",
+                    _gemini_endpoint(gemini_key),
                     json={
                         "contents": [
                             {
+                                "role": "user",
                                 "parts": [
                                     {
                                         "text": (

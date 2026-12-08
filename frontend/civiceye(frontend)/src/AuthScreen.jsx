@@ -174,14 +174,6 @@ export default function AuthScreen({ onLogin }) {
     setMessage('')
   }
 
-  function fillDemoAdmin() {
-    setMode('login')
-    setEmail('admin@civiceye.ai')
-    setPassword('Admin@2026')
-    setIsError(false)
-    setMessage('Admin credentials filled. Click Login to enter Admin Command OS.')
-  }
-
   return (
     <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-gradient-to-br from-[#07090b] via-[#06130e] to-[#080c0b] px-5 py-10 text-zinc-100">
       <HyperFramesBackdrop />
@@ -415,21 +407,6 @@ export default function AuthScreen({ onLogin }) {
             {!loading && <ArrowRight size={17} />}
           </motion.button>
         </form>
-
-        {/* Quick Demo Admin Helper */}
-        <div className="mt-5 flex items-center justify-between rounded-xl border border-white/10 bg-[#07090b]/80 px-3.5 py-2.5 text-[11px]">
-          <span className="flex items-center gap-1.5 text-zinc-400">
-            <ShieldCheck size={14} className="text-lime-400" />
-            Judge / Admin Demo?
-          </span>
-          <button
-            type="button"
-            onClick={fillDemoAdmin}
-            className="font-bold text-lime-300 transition hover:text-lime-200"
-          >
-            Fill Admin Login →
-          </button>
-        </div>
 
         {/* Footer */}
         <div className="mt-6 border-t border-white/10 pt-4 text-center">

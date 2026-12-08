@@ -986,10 +986,8 @@ export default function Dashboard({ onLogout, onOpenLanding }) {
       setForm((prev) => ({
         ...prev,
         category: res.category || prev.category,
-        title: prev.title.trim() ? prev.title : res.suggested_title || prev.title,
-        description: prev.description.trim()
-          ? prev.description
-          : res.suggested_description || prev.description
+        title: res.suggested_title || prev.title,
+        description: res.suggested_description || prev.description
       }))
     } catch (err) {
       setError(err.message || 'AI Auto-Triage could not analyze the issue.')

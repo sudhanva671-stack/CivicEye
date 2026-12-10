@@ -3,6 +3,7 @@ import { lazy, Suspense, useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import { Toaster } from 'react-hot-toast'
 import {
+  API_BASE_URL,
   getToken,
   getUser,
   clearSession,
@@ -210,8 +211,9 @@ export default function App() {
     setShowIntro(false)
   }
 
-  // Restore existing session
+  // Restore existing session + pre-warm Render backend immediately
   useEffect(() => {
+    fetch(`${API_BASE_URL}/health`).catch(() => {})
     const token = getToken()
     const savedUser = getUser()
 
@@ -259,7 +261,7 @@ export default function App() {
       <Suspense fallback={<div className="min-h-screen bg-[#050711]" />}>
         <SmartCityLoader3D
           subtitle="Autonomous Urban Sustainability OS"
-          durationMs={3400}
+          durationMs={1600}
           onComplete={handleIntroComplete}
         />
       </Suspense>

@@ -55,7 +55,7 @@ function latLonToVec3(latDeg, lonDeg, radius) {
  */
 export default function SmartCityLoader3D({
   onComplete,
-  durationMs = 3500,
+  durationMs = 1600,
   subtitle = 'Autonomous Urban Sustainability OS',
 }) {
   const mountRef = useRef(null)
@@ -89,7 +89,7 @@ export default function SmartCityLoader3D({
       if (raw < 1) {
         rafId = requestAnimationFrame(tick)
       } else {
-        setTimeout(triggerExit, 340)
+        setTimeout(triggerExit, 120)
       }
     }
 

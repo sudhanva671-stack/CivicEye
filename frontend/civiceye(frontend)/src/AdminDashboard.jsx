@@ -634,6 +634,8 @@ export default function AdminDashboard({ user, onLogout, onOpenLanding }) {
               <button
                 type="button"
                 onClick={() => setDemoOpen(true)}
+                aria-label="Watch CivicEye Demo Film"
+                title="Watch CivicEye Demo Film"
                 className="flex items-center gap-1.5 rounded-lg border border-cyan-500/30 bg-cyan-500/10 px-3 py-1.5 text-xs font-semibold text-cyan-300 transition hover:bg-cyan-500/20"
               >
                 <Play size={12} className="fill-current" />
@@ -643,6 +645,8 @@ export default function AdminDashboard({ user, onLogout, onOpenLanding }) {
               <button
                 type="button"
                 onClick={() => setCopilotOpen(true)}
+                aria-label="Open AI City Copilot"
+                title="Open AI City Copilot"
                 className="flex items-center gap-1.5 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-xs font-semibold text-emerald-300 transition hover:bg-emerald-500/20"
               >
                 <Bot size={13} />

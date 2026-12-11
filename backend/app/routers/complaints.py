@@ -456,7 +456,10 @@ def check_duplicate_complaints(
 
     recent_complaints = (
         db.query(Complaint)
-        .filter(Complaint.created_at >= cutoff_date)
+        .filter(
+            Complaint.created_at >= cutoff_date,
+            Complaint.status.notin_([ComplaintStatus.RESOLVED, ComplaintStatus.REJECTED]),
+        )
         .order_by(Complaint.created_at.desc())
         .limit(500)
         .all()
@@ -512,6 +515,8 @@ def check_duplicate_complaints(
                 complaint.latitude,
                 complaint.longitude
             )
+            if distance > 2000:
+                continue
 
         nearby_same_category = (
             same_category

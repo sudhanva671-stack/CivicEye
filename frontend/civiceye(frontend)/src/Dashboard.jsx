@@ -983,12 +983,20 @@ export default function Dashboard({ onLogout, onOpenLanding }) {
       })
       setAiTriageResult(res)
       toast.success(`AI Triage: ${res.category} (${res.severity})`)
-      setForm((prev) => ({
-        ...prev,
-        category: res.category || prev.category,
-        title: res.suggested_title || prev.title,
-        description: res.suggested_description || prev.description
-      }))
+      setForm((prev) => {
+        const userDesc = prev.description.trim()
+        const aiDesc = (res.suggested_description || '').trim()
+        const mergedDesc =
+          userDesc && aiDesc && !userDesc.includes(aiDesc) && userDesc.length < 180
+            ? `${userDesc} — ${aiDesc}`
+            : aiDesc || prev.description
+        return {
+          ...prev,
+          category: res.category || prev.category,
+          title: res.suggested_title || prev.title,
+          description: mergedDesc
+        }
+      })
     } catch (err) {
       setError(err.message || 'AI Auto-Triage could not analyze the issue.')
     } finally {
@@ -1193,6 +1201,8 @@ if (duplicateResult?.possible_duplicates_found) {
 
   setDuplicateWarning(duplicateResult)
   setSubmitting(false)
+  toast('Possible duplicate detected — review at top or continue anyway.', { icon: '⚠️' })
+  window.scrollTo({ top: 0, behavior: 'smooth' })
   return
 }
     }
@@ -1389,6 +1399,8 @@ if (duplicateResult?.possible_duplicates_found) {
               <button
                 type="button"
                 onClick={() => setDemoOpen(true)}
+                aria-label="Watch CivicEye Demo Film"
+                title="Watch CivicEye Demo Film"
                 className="flex items-center gap-1.5 rounded-lg border border-cyan-500/30 bg-cyan-500/10 px-3 py-1.5 text-xs font-semibold text-cyan-300 transition hover:bg-cyan-500/20"
               >
                 <Play size={12} className="fill-current" />
@@ -1398,6 +1410,8 @@ if (duplicateResult?.possible_duplicates_found) {
               <button
                 type="button"
                 onClick={() => setCopilotOpen(true)}
+                aria-label="Open AI City Copilot"
+                title="Open AI City Copilot"
                 className="flex items-center gap-1.5 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-xs font-semibold text-emerald-300 transition hover:bg-emerald-500/20"
               >
                 <Bot size={13} />

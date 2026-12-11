@@ -1108,10 +1108,38 @@ export default function AdminDashboard({ user, onLogout, onOpenLanding }) {
                     setSearch('')
                     setFilterStatus('All')
                   }}
-                  className="rounded-xl border border-slate-200 px-4 py-3 text-xs font-bold text-slate-500 hover:bg-slate-50"
+                  className="rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-xs font-bold text-slate-300 transition hover:bg-white/10"
                 >
                   Clear filters
                 </button>
+              </div>
+
+              {/* One-click Status Filter Chips */}
+              <div className="flex flex-wrap items-center gap-2">
+                {['All', ...statuses].map((st) => {
+                  const count =
+                    st === 'All'
+                      ? complaints.length
+                      : complaints.filter((c) => normalizeStatus(c.status) === st).length
+                  const active = filterStatus === st
+                  return (
+                    <button
+                      key={st}
+                      type="button"
+                      onClick={() => setFilterStatus(st)}
+                      className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-bold transition ${
+                        active
+                          ? 'border-emerald-400/50 bg-emerald-500/20 text-emerald-200'
+                          : 'border-white/10 bg-[#0c1b2e] text-slate-400 hover:border-white/25 hover:text-white'
+                      }`}
+                    >
+                      <span>{st === 'All' ? 'All' : statusLabels[st]}</span>
+                      <span className="rounded-full bg-black/30 px-1.5 py-0.5 font-mono text-[10px] tabular-nums">
+                        {count}
+                      </span>
+                    </button>
+                  )
+                })}
               </div>
 
               {/* Complaint cards */}

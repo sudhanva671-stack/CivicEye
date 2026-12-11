@@ -136,6 +136,68 @@ export default function SustainabilityCommandCenter({ isAdmin = false }) {
     }
   }
 
+  function downloadEcoCertificate() {
+    if (!telemetry?.kpis) return
+    const k = telemetry.kpis
+    const canvas = document.createElement('canvas')
+    canvas.width = 1200
+    canvas.height = 675
+    const ctx = canvas.getContext('2d')
+
+    const bg = ctx.createLinearGradient(0, 0, 1200, 675)
+    bg.addColorStop(0, '#050711')
+    bg.addColorStop(1, '#071a15')
+    ctx.fillStyle = bg
+    ctx.fillRect(0, 0, 1200, 675)
+
+    ctx.strokeStyle = 'rgba(52, 211, 153, 0.45)'
+    ctx.lineWidth = 3
+    ctx.strokeRect(28, 28, 1144, 619)
+
+    ctx.fillStyle = '#34d399'
+    ctx.font = 'bold 20px monospace'
+    ctx.fillText('CIVICEYE 2026 · VERIFIED SUSTAINABILITY IMPACT CARD', 72, 92)
+
+    ctx.fillStyle = '#ffffff'
+    ctx.font = 'bold 54px sans-serif'
+    ctx.fillText('Urban Sustainability Impact', 72, 165)
+
+    ctx.fillStyle = '#a1a1aa'
+    ctx.font = '22px sans-serif'
+    ctx.fillText(`Live Telemetry Center: ${telemetry.center?.lat?.toFixed(3)}, ${telemetry.center?.lon?.toFixed(3)} · ${new Date().toLocaleDateString()}`, 72, 210)
+
+    const cards = [
+      { label: 'WATER CONSERVED', value: `${k.water_saved_liters.toLocaleString()} L`, color: '#22d3ee' },
+      { label: 'CO2 OFFSET', value: `${k.co2_offset_kg} kg`, color: '#34d399' },
+      { label: 'WASTE DIVERTED', value: `${k.waste_diverted_kg} kg`, color: '#fbbf24' },
+      { label: 'CITY AVG AQI', value: `${k.avg_city_aqi} US AQI`, color: '#a3e635' },
+    ]
+    cards.forEach((c, idx) => {
+      const x = 72 + idx * 272
+      ctx.fillStyle = 'rgba(15, 16, 20, 0.9)'
+      ctx.fillRect(x, 280, 248, 210)
+      ctx.strokeStyle = 'rgba(255,255,255,0.12)'
+      ctx.lineWidth = 1.5
+      ctx.strokeRect(x, 280, 248, 210)
+      ctx.fillStyle = '#a1a1aa'
+      ctx.font = 'bold 14px monospace'
+      ctx.fillText(c.label, x + 22, 330)
+      ctx.fillStyle = c.color
+      ctx.font = 'bold 34px sans-serif'
+      ctx.fillText(c.value, x + 22, 405)
+    })
+
+    ctx.fillStyle = '#6ee7b7'
+    ctx.font = '18px monospace'
+    ctx.fillText('Smart Cities & Sustainability OS · https://civic-eye-sand-gamma.vercel.app/', 72, 590)
+
+    const a = document.createElement('a')
+    a.href = canvas.toDataURL('image/png')
+    a.download = 'civiceye-eco-impact-card.png'
+    a.click()
+    toast.success('Eco-Impact Certificate downloaded!')
+  }
+
   const mapContainerRef = useRef(null)
   const mapRef = useRef(null)
   const layerGroupRef = useRef(null)
@@ -379,6 +441,15 @@ export default function SustainabilityCommandCenter({ isAdmin = false }) {
           >
             <Zap size={14} className={simulating ? 'animate-pulse' : ''} />
             {simulating ? 'Ingesting...' : 'Simulate IoT Spike'}
+          </button>
+
+          <button
+            type="button"
+            onClick={downloadEcoCertificate}
+            className="inline-flex items-center gap-2 rounded-xl border border-emerald-400/30 bg-emerald-400/10 px-3.5 py-2.5 text-xs font-bold text-emerald-200 transition hover:bg-emerald-400/20"
+          >
+            <Award size={14} />
+            Eco-Impact Card
           </button>
 
           <button

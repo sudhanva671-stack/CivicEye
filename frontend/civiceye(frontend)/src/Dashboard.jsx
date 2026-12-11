@@ -16,7 +16,7 @@ import {
   FileText, RefreshCw, ArrowUpRight, ShieldCheck, Sparkles,
   Activity, Building2, ChevronRight, Menu, Zap, Droplets,
   Trash2, HeartPulse, Construction, CalendarDays, Check,
-  Send, Bell, Globe2, Copy, ImagePlus, Eye, Trash, Leaf, Wand2, Command, Bot, Play
+  Send, Bell, Globe2, Copy, ImagePlus, Eye, Trash, Leaf, Wand2, Command, Bot, Play, Mic, MicOff
 } from 'lucide-react'
 
 const categories = [
@@ -949,6 +949,39 @@ export default function Dashboard({ onLogout, onOpenLanding }) {
   const [cmdOpen, setCmdOpen] = useState(false)
   const [copilotOpen, setCopilotOpen] = useState(false)
   const [demoOpen, setDemoOpen] = useState(false)
+  const [listening, setListening] = useState(false)
+
+  function toggleVoiceDictation() {
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition
+    if (!SpeechRec) {
+      toast.error('Voice dictation is not supported in this browser.')
+      return
+    }
+    if (listening) return
+    const rec = new SpeechRec()
+    rec.lang = 'en-US'
+    rec.interimResults = false
+    rec.maxAlternatives = 1
+    setListening(true)
+    rec.onresult = (evt) => {
+      const transcript = evt.results?.[0]?.[0]?.transcript?.trim()
+      if (transcript) {
+        setForm((prev) => ({
+          ...prev,
+          description: prev.description.trim()
+            ? `${prev.description.trim()} ${transcript}`
+            : transcript
+        }))
+        toast.success('Voice note added to description!')
+      }
+    }
+    rec.onerror = () => {
+      toast.error('Could not capture voice audio.')
+      setListening(false)
+    }
+    rec.onend = () => setListening(false)
+    rec.start()
+  }
 
   useEffect(() => {
     function onKeyDown(e) {
@@ -2060,9 +2093,23 @@ if (duplicateResult?.possible_duplicates_found) {
   </div>
 
   <div>
-    <label className="mb-2 block text-sm font-bold text-slate-200">
-      Detailed description *
-    </label>
+    <div className="mb-2 flex items-center justify-between gap-2">
+      <label className="text-sm font-bold text-slate-200">
+        Detailed description *
+      </label>
+      <button
+        type="button"
+        onClick={toggleVoiceDictation}
+        className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-semibold transition ${
+          listening
+            ? 'border-rose-400/40 bg-rose-500/15 text-rose-300 animate-pulse'
+            : 'border-cyan-400/30 bg-cyan-400/10 text-cyan-300 hover:bg-cyan-400/20'
+        }`}
+      >
+        {listening ? <MicOff size={13} /> : <Mic size={13} />}
+        {listening ? 'Listening...' : 'Speak Issue'}
+      </button>
+    </div>
 
     <textarea
       name="description"
@@ -2078,6 +2125,20 @@ if (duplicateResult?.possible_duplicates_found) {
     <p className="mt-1 text-right text-xs text-slate-500">
       {form.description.length}/5000
     </p>
+  </div>
+
+  <div>
+    <label className="mb-2 block text-sm font-bold text-slate-200">
+      Issue location / street address *
+    </label>
+    <input
+      type="text"
+      name="address"
+      value={form.address}
+      onChange={updateField}
+      placeholder="Type street, landmark & city (or use GPS / Map below)"
+      className="mb-3 w-full rounded-xl border border-cyan-400/20 bg-[#07111f] px-4 py-3 text-sm text-white outline-none placeholder:text-slate-500 focus:border-cyan-400 focus:ring-4 focus:ring-cyan-400/10"
+    />
   </div>
 
   <LiveGpsLocationPicker

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
+import toast from 'react-hot-toast'
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 import { apiRequest, API_BASE_URL, WS_BASE_URL, getToken } from '../lib/api'
@@ -20,7 +21,8 @@ import {
   RefreshCw,
   Route,
   Trash2,
-  Wind
+  Wind,
+  Zap
 } from 'lucide-react'
 
 const DEFAULT_CENTER = [19.0760, 72.8777]
@@ -43,6 +45,8 @@ export default function SustainabilityCommandCenter({ isAdmin = false }) {
   const [userCoords, setUserCoords] = useState(null)
   const [gpsStatus, setGpsStatus] = useState('Detecting GPS...')
   const [liveEvent, setLiveEvent] = useState(null)
+  const [simulating, setSimulating] = useState(false)
+  const [simIdx, setSimIdx] = useState(0)
 
   useEffect(() => {
     let ws
@@ -79,6 +83,56 @@ export default function SustainabilityCommandCenter({ isAdmin = false }) {
       URL.revokeObjectURL(url)
     } catch {
       // ignore download errors
+    }
+  }
+
+  async function simulateIoTEvent() {
+    const presets = [
+      {
+        sensor_id: 'BIN-105',
+        pillar: 'Waste',
+        metric_value: 96,
+        zone: 'University Gate Bin',
+        severity: 'CRITICAL',
+        message: 'BIN-105 University Gate reached 96% capacity — AI pickup rerouted'
+      },
+      {
+        sensor_id: 'BIN-103',
+        pillar: 'Waste',
+        metric_value: 93,
+        zone: 'Transit Junction Bin',
+        severity: 'CRITICAL',
+        message: 'BIN-103 Transit Junction reached 93% capacity — priority dispatch queued'
+      },
+      {
+        sensor_id: 'BIN-101',
+        pillar: 'Waste',
+        metric_value: 89,
+        zone: 'Central Market Bin',
+        severity: 'ALERT',
+        message: 'BIN-101 Central Market reached 89% fill — smart route updated'
+      }
+    ]
+    const payload = presets[simIdx % presets.length]
+    setSimIdx((n) => n + 1)
+    setSimulating(true)
+    try {
+      await apiRequest('/api/v1/sustainability/iot-ingest', {
+        method: 'POST',
+        body: JSON.stringify(payload)
+      })
+      setLiveEvent({
+        pillar: payload.pillar,
+        severity: payload.severity,
+        message: payload.message,
+        timestamp: new Date().toISOString().slice(11, 19) + ' UTC'
+      })
+      toast.success(`Live IoT Ingested: ${payload.sensor_id} (${payload.metric_value}%)`)
+      await fetchTelemetry(true)
+    } catch (err) {
+      toast.error(err.message || 'Could not ingest simulated IoT telemetry.')
+    } finally {
+      setSimulating(false)
     }
   }
 
@@ -319,6 +373,16 @@ export default function SustainabilityCommandCenter({ isAdmin = false }) {
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
+            onClick={simulateIoTEvent}
+            disabled={simulating}
+            className="inline-flex items-center gap-2 rounded-xl border border-amber-400/30 bg-amber-400/10 px-3.5 py-2.5 text-xs font-bold text-amber-200 transition hover:bg-amber-400/20 disabled:opacity-50"
+          >
+            <Zap size={14} className={simulating ? 'animate-pulse' : ''} />
+            {simulating ? 'Ingesting...' : 'Simulate IoT Spike'}
+          </button>
+
+          <button
+            type="button"
             onClick={handleExportCsv}
             className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-3.5 py-2.5 text-xs font-bold text-zinc-200 transition hover:border-emerald-400/40 hover:text-emerald-300"
           >
@@ -361,7 +425,7 @@ export default function SustainabilityCommandCenter({ isAdmin = false }) {
             <span>Water Conserved</span>
             <Droplets size={18} className="text-cyan-400" />
           </div>
-          <p className="mt-2 text-3xl font-black text-white">
+          <p className="mt-2 text-3xl font-black tabular-nums text-white">
             {kpis.water_saved_liters.toLocaleString()} <span className="text-sm font-bold text-cyan-400">L</span>
           </p>
           <p className="mt-1 text-[11px] text-emerald-300">From leak resolution &amp; smart valves</p>
@@ -372,7 +436,7 @@ export default function SustainabilityCommandCenter({ isAdmin = false }) {
             <span>CO₂ Emissions Offset</span>
             <Leaf size={18} className="text-emerald-400" />
           </div>
-          <p className="mt-2 text-3xl font-black text-white">
+          <p className="mt-2 text-3xl font-black tabular-nums text-white">
             {kpis.co2_offset_kg} <span className="text-sm font-bold text-emerald-400">kg</span>
           </p>
           <p className="mt-1 text-[11px] text-emerald-300">Verified civic &amp; green actions</p>
@@ -383,7 +447,7 @@ export default function SustainabilityCommandCenter({ isAdmin = false }) {
             <span>Waste Diverted</span>
             <Trash2 size={18} className="text-amber-400" />
           </div>
-          <p className="mt-2 text-3xl font-black text-white">
+          <p className="mt-2 text-3xl font-black tabular-nums text-white">
             {kpis.waste_diverted_kg} <span className="text-sm font-bold text-amber-400">kg</span>
           </p>
           <p className="mt-1 text-[11px] text-slate-400">Smart bin routing &amp; recycling</p>

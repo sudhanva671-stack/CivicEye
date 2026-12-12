@@ -204,10 +204,14 @@ export default function App() {
     if (hash.includes('access_token=') || search.includes('code=')) {
       return false
     }
+    if (sessionStorage.getItem('civiceye_intro_seen') === '1') {
+      return false
+    }
     return true
   })
 
   function handleIntroComplete() {
+    sessionStorage.setItem('civiceye_intro_seen', '1')
     setShowIntro(false)
   }
 
@@ -261,7 +265,7 @@ export default function App() {
       <Suspense fallback={<div className="min-h-screen bg-[#050711]" />}>
         <SmartCityLoader3D
           subtitle="Autonomous Urban Sustainability OS"
-          durationMs={1600}
+          durationMs={1000}
           onComplete={handleIntroComplete}
         />
       </Suspense>

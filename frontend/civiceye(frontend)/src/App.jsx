@@ -265,7 +265,7 @@ export default function App() {
       <Suspense fallback={<div className="min-h-screen bg-[#050711]" />}>
         <SmartCityLoader3D
           subtitle="Autonomous Urban Sustainability OS"
-          durationMs={1000}
+          durationMs={2000}
           onComplete={handleIntroComplete}
         />
       </Suspense>

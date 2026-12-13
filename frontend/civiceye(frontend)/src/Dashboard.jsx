@@ -9,7 +9,7 @@ import SustainabilityCommandCenter from './components/SustainabilityCommandCente
 import CivicEyeLogo from './components/CivicEyeLogo'
 import CommandPalette from './components/CommandPalette'
 import AiCityCopilot from './components/AiCityCopilot'
-import { DemoVideoModal } from './HyperFramesPolish'
+import { DemoVideoModal, ScrollProgressBeam } from './HyperFramesPolish'
 import {
   LayoutDashboard, ClipboardList, MapPin, Plus, Clock,
   CheckCircle2, AlertCircle, Search, LogOut, X, Loader2,
@@ -1373,6 +1373,7 @@ if (duplicateResult?.possible_duplicates_found) {
       <div className="pointer-events-none fixed inset-x-0 top-0 z-0 h-72 bg-[radial-gradient(ellipse_at_top,rgba(16,185,129,0.08),transparent_70%)]" />
 
       <div className="relative z-10 flex min-h-screen flex-col">
+        <ScrollProgressBeam />
         {/* Executive Top Command Bar */}
         <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-[#09090b]/85 backdrop-blur-xl">
           <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-8">

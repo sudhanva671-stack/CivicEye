@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react'
+import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion'
 
 /**
  * HyperFrames-inspired ambient aurora drift + subtle film grain backdrop.
@@ -87,6 +88,25 @@ export function TracingBeamDivider({ className = '' }) {
 }
 
 /**
+ * Framer Motion spring-smoothed scroll progress hairline.
+ */
+export function ScrollProgressBeam() {
+  const { scrollYProgress } = useScroll()
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 240,
+    damping: 28,
+    restDelta: 0.001,
+  })
+  return (
+    <motion.div
+      aria-hidden="true"
+      style={{ scaleX }}
+      className="fixed left-0 right-0 top-0 z-[70] h-[2px] origin-left bg-gradient-to-r from-emerald-400 via-cyan-400 to-indigo-400 shadow-[0_0_12px_rgba(52,211,153,0.65)]"
+    />
+  )
+}
+
+/**
  * Executive Pro modal player for the 30.5s HyperFrames CivicEye Launch Film.
  */
 export function DemoVideoModal({ open, onClose }) {
@@ -99,43 +119,53 @@ export function DemoVideoModal({ open, onClose }) {
     return () => window.removeEventListener('keydown', onKey)
   }, [open, onClose])
 
-  if (!open) return null
-
   return (
-    <div
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 p-4 backdrop-blur-md"
-      onClick={onClose}
-    >
-      <div
-        className="relative w-full max-w-5xl overflow-hidden rounded-2xl border border-emerald-400/30 bg-[#09090b] shadow-2xl shadow-emerald-950/50"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <div className="flex items-center justify-between border-b border-white/10 bg-[#0f1014] px-5 py-3.5">
-          <div className="flex items-center gap-3">
-            <span className="h-2.5 w-2.5 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399]" />
-            <span className="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-300">
-              CivicEye 2026 · HyperFrames Launch Film (1080p)
-            </span>
-          </div>
-          <button
-            type="button"
-            onClick={onClose}
-            className="rounded-lg border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-zinc-300 transition hover:bg-white/10 hover:text-white"
+    <AnimatePresence>
+      {open && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.22 }}
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 p-4 backdrop-blur-md"
+          onClick={onClose}
+        >
+          <motion.div
+            initial={{ opacity: 0, scale: 0.94, y: 18 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.96, y: 10 }}
+            transition={{ type: 'spring', stiffness: 320, damping: 28 }}
+            className="relative w-full max-w-5xl overflow-hidden rounded-2xl border border-emerald-400/30 bg-[#09090b] shadow-2xl shadow-emerald-950/50"
+            onClick={(e) => e.stopPropagation()}
           >
-            Close (Esc)
-          </button>
-        </div>
+            <div className="flex items-center justify-between border-b border-white/10 bg-[#0f1014] px-5 py-3.5">
+              <div className="flex items-center gap-3">
+                <span className="h-2.5 w-2.5 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399]" />
+                <span className="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-300">
+                  CivicEye 2026 · HyperFrames Launch Film (1080p)
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={onClose}
+                className="rounded-lg border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-zinc-300 transition hover:bg-white/10 hover:text-white"
+              >
+                Close (Esc)
+              </button>
+            </div>
 
-        <div className="aspect-video w-full bg-black">
-          <video
-            src="/civiceye-demo.mp4"
-            controls
-            autoPlay
-            playsInline
-            className="h-full w-full object-contain"
-          />
-        </div>
-      </div>
-    </div>
+            <div className="aspect-video w-full bg-black">
+              <video
+                src="/civiceye-demo.mp4"
+                controls
+                autoPlay
+                playsInline
+                className="h-full w-full object-contain"
+              />
+            </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   )
 }

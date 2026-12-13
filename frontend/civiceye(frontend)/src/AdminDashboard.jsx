@@ -21,7 +21,7 @@ import SustainabilityCommandCenter from './components/SustainabilityCommandCente
 import CivicEyeLogo from './components/CivicEyeLogo'
 import CommandPalette from './components/CommandPalette'
 import AiCityCopilot from './components/AiCityCopilot'
-import { DemoVideoModal } from './HyperFramesPolish'
+import { DemoVideoModal, ScrollProgressBeam } from './HyperFramesPolish'
 import {
   ShieldCheck,
   RefreshCw,
@@ -592,6 +592,7 @@ export default function AdminDashboard({ user, onLogout, onOpenLanding }) {
 
       <div className="relative z-10 flex min-h-screen flex-col">
         {/* Executive Top Command Bar */}
+        <ScrollProgressBeam />
         <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-[#09090b]/85 backdrop-blur-xl">
           <div className="mx-auto flex h-16 max-w-[1550px] items-center justify-between gap-4 px-4 sm:px-8">
             <div className="flex items-center gap-3">

@@ -130,6 +130,9 @@ export default function AuthScreen({ onLogin }) {
     setLoading(true)
     setIsError(false)
     setMessage('')
+    const wakeTimer = setTimeout(() => {
+      setMessage('Connecting to cloud server — first request may take a few seconds...')
+    }, 3000)
 
     try {
       if (mode === 'signup') {
@@ -164,6 +167,7 @@ export default function AuthScreen({ onLogin }) {
         error.message || 'Something went wrong. Please try again.'
       )
     } finally {
+      clearTimeout(wakeTimer)
       setLoading(false)
     }
   }

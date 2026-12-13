@@ -1391,7 +1391,7 @@ if (duplicateResult?.possible_duplicates_found) {
             </div>
 
             {/* Center Precision Tab Bar */}
-            <nav className="hidden items-center gap-1 rounded-xl border border-white/[0.08] bg-[#0f1014] p-1 md:flex">
+            <nav className="hidden max-w-full items-center gap-1 overflow-x-auto rounded-xl border border-white/[0.08] bg-[#0f1014] p-1 lg:flex">
               {navItems.map((item) => {
                 const Icon = item.icon
                 const selected = active === item.name
@@ -1400,7 +1400,7 @@ if (duplicateResult?.possible_duplicates_found) {
                   <button
                     key={item.name}
                     onClick={() => navigate(item.name)}
-                    className={`relative flex items-center gap-2 rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                    className={`relative flex shrink-0 items-center gap-2 whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
                       selected ? 'text-[#09090b]' : 'text-zinc-400 hover:text-zinc-100'
                     }`}
                   >
